@@ -130,19 +130,17 @@ public class MainModule extends XposedModule {
 
                 Object resolutionVal = mhPrefsGet.invoke(prefs, KEY_RESOLUTION, NO_VALUE);
                 if (resolutionVal != NO_VALUE) {
+                    boolean isSupported = false;
                     try {
                         String valStr = String.valueOf(resolutionVal);
                         // Resolution.valueOf(Resolution.class, valStr)
                         Object resEnum = mhResolutionValueOf.invoke(classResolution, valStr);
                         // Resolution.isSupportedValue(...)
-                        boolean isSupported = (boolean) mhResolutionIsSupported.invoke(capturingMode, cameraId, resEnum);
-
-                        if (!isSupported) {
-                            mhPrefsRemove.invoke(prefs, KEY_RESOLUTION);
-                            mhPrefsRemove.invoke(prefs, KEY_ASPECT_RATIO);
-                            isChanged = true;
-                        }
+                        isSupported = (boolean) mhResolutionIsSupported.invoke(capturingMode, cameraId, resEnum);
                     } catch (Throwable ignored) {
+                    }
+
+                    if (!isSupported) {
                         mhPrefsRemove.invoke(prefs, KEY_RESOLUTION);
                         mhPrefsRemove.invoke(prefs, KEY_ASPECT_RATIO);
                         isChanged = true;
@@ -151,11 +149,16 @@ public class MainModule extends XposedModule {
 
                 Object distortionVal = mhPrefsGet.invoke(prefs, KEY_DISTORTION, NO_VALUE);
                 if (distortionVal != NO_VALUE) {
+                    boolean isValid = false;
                     try {
                         String valStr = String.valueOf(distortionVal);
                         // DistortionCorrection.valueOf(DistortionCorrection.class, valStr)
                         mhDistortionValueOf.invoke(classDistortion, valStr);
+                        isValid = true;
                     } catch (Throwable ignored) {
+                    }
+
+                    if (!isValid) {
                         mhPrefsRemove.invoke(prefs, KEY_DISTORTION);
                         isChanged = true;
                     }
