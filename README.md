@@ -1,27 +1,22 @@
-# Xposed Module Template (Based on libxposed)
+# Xperia Camera Exception Fixer
 
-This is a general-purpose Xposed module template built on [libxposed](https://github.com/libxposed/api).
+### What does this module do?
 
-## How to Use
+Fix this issue:
+```bash
+[CameraProSettingMigrator] Failed to migration (Fix with AI)
+java.lang.ClassCastException: jp.co.sony.mc.camera.configuration.parameters.Flash cannot be cast to java.lang.String
+	at jp.co.sony.mc.camera.setting.CameraProSettingMigrator.removeInvalidSettings(CameraProSettingMigrator.java:101)
+	at jp.co.sony.mc.camera.setting.CameraProSettingMigrator.migrateCameraSettings(CameraProSettingMigrator.java:91)
+	at jp.co.sony.mc.camera.setting.CameraProSettingMigrator.migrate(CameraProSettingMigrator.java:50)
+	at jp.co.sony.mc.camera.setting.CameraSettings.loadAll(CameraSettings.java:4201)
+	at jp.co.sony.mc.camera.setting.CameraSettings.loadAll(CameraSettings.java:4189)
+	at jp.co.sony.mc.camera.setting.CameraProSetting$LoadCameraSettingsTask.call(CameraProSetting.java:1007)
+	at jp.co.sony.mc.camera.setting.CameraProSetting$LoadCameraSettingsTask.call(CameraProSetting.java:961)
+	at java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1154)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:652)
+	at java.lang.Thread.run(Thread.java:1563)
+```
 
-1. **Modify Package Name**: Change `namespace` and `applicationId` in `app/build.gradle` to your own package name.
-2. **Rename Package Directory**: Rename the `app/src/main/java/com/example/module` directory to match your package structure.
-3. **Update Module Entry Point**: 
-   - Implement your logic in `MainModule.java`.
-   - Update the class name in `app/src/main/resources/META-INF/xposed/java_init.list` to ensure it points to your `XposedModule` implementation class.
-4. **Configure Scope**:
-   - List the package names of the apps you want to hook in `app/src/main/resources/META-INF/xposed/scope.list` (one per line).
-5. **Set Compilation Parameters**:
-   - Modify `compileSdk` and `targetSdkVersion` in `app/build.gradle` as needed.
-
-## Key Components
-
-- `MainModule.java`: The main entry point of the module, inheriting from `XposedModule`.
-- `java_init.list`: Tells libxposed which class is the entry point for the module.
-- `scope.list`: Defines the scope (apps) where the module will be active.
-- `module.prop`: Contains metadata information for the module.
-
-## Notes
-
-- This template uses the `libxposed` API. Please refer to its official documentation for more advanced usage.
-- Ensure that `compileOnly` dependencies are correctly configured during development to avoid bundling the Xposed API into your APK.
+Tested on `Xperia 1 VII (71.1.A.2.119)`
